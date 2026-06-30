@@ -1,21 +1,19 @@
-//
-//  ContentView.swift
-//  DevIsland
-//
-//  Created by HowieSun on 2026/6/30.
-//
-
 import SwiftUI
 
 struct ContentView: View {
+    @State private var l10n = LocalizationManager.shared
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
+        VStack(spacing: 16) {
+            Image(systemName: "hammer.fill")
                 .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+                .foregroundStyle(.green)
+            Text("DevIsland")
+                .font(.title)
+            Text("Hover over the notch area to view Git status", bundle: l10n.bundle)
+                .foregroundStyle(.secondary)
         }
-        .padding()
+        .padding(40)
     }
 }
 
